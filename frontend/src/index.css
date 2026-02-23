@@ -1,0 +1,451 @@
+/* CSS IntelliSense warnings about @apply are safe to ignore - these are valid Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @apply bg-slate-900 text-slate-200;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-600;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.8;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-5px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Smooth page transitions */
+.page-transition {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Loading skeleton animation */
+.skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Custom utility classes */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-sky-400 hover:bg-sky-500 text-slate-900 font-medium;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-700 hover:bg-slate-600 text-slate-200;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 bg-slate-700 text-slate-200 border border-slate-600 rounded-lg 
+           placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent 
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-slate-800 border border-slate-700 rounded-2xl shadow-sm p-5 
+           transition-all duration-200 hover:shadow-md hover:scale-[1.01];
+  }
+}
+
+/* ========================================
+   GLASSMORPHISM THEME 
+   ======================================== */
+.glass {
+  /* Background gradient for glass theme */
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+}
+
+.glass body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+}
+
+/* Glass card styles */
+.glass .card,
+.glass [class*="bg-slate-800"] {
+  @apply bg-white/10 backdrop-blur-lg border-white/20 shadow-xl;
+}
+
+/* Glass navbar */
+.glass header {
+  @apply bg-white/10 backdrop-blur-md border-white/20;
+}
+
+/* Glass sidebar */
+.glass aside {
+  @apply bg-white/5 backdrop-blur-lg border-white/10;
+}
+
+/* Glass inputs */
+.glass input,
+.glass select,
+.glass textarea {
+  @apply bg-white/10 backdrop-blur-md border-white/20 text-white placeholder-white/50;
+  @apply focus:border-white/40 focus:ring-white/30;
+}
+
+/* Glass buttons */
+.glass .btn-primary {
+  @apply bg-white/20 backdrop-blur-md hover:bg-white/30 text-white border border-white/20;
+}
+
+.glass .btn-secondary {
+  @apply bg-white/10 backdrop-blur-md hover:bg-white/20 text-white border border-white/10;
+}
+
+/* Glass modals and dropdowns */
+.glass [class*="shadow-lg"],
+.glass [class*="rounded-lg"][class*="bg-slate"] {
+  @apply bg-white/10 backdrop-blur-xl border-white/20;
+}
+
+/* Glass text contrast */
+.glass {
+  @apply text-white;
+}
+
+.glass .text-slate-400 {
+  @apply text-white/70;
+}
+
+.glass .text-slate-300 {
+  @apply text-white/80;
+}
+
+/* Glass scrollbar */
+.glass ::-webkit-scrollbar-track {
+  @apply bg-white/5;
+}
+
+.glass ::-webkit-scrollbar-thumb {
+  @apply bg-white/20;
+}
+
+.glass ::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/30;
+}
+
+/* ========================================
+   NEON CYBERPUNK THEME 
+   ======================================== */
+.neon {
+  background: #020617;
+}
+
+.neon body {
+  background: #020617;
+  @apply text-cyan-50;
+}
+
+/* Neon card styles with glow */
+.neon .card,
+.neon [class*="bg-slate-800"] {
+  @apply bg-slate-950 border-cyan-400/40;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.3),
+              inset 0 0 20px rgba(34, 211, 238, 0.05);
+}
+
+.neon .card:hover {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5),
+              inset 0 0 30px rgba(34, 211, 238, 0.1);
+}
+
+/* Neon navbar with glow effect */
+.neon header {
+  @apply bg-slate-950 border-cyan-400/30;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+}
+
+/* Neon sidebar */
+.neon aside {
+  @apply bg-slate-950 border-cyan-400/20;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.15);
+}
+
+/* Neon inputs with glow */
+.neon input,
+.neon select,
+.neon textarea {
+  @apply bg-slate-950 border-cyan-400/40 text-cyan-50 placeholder-cyan-400/30;
+  box-shadow: inset 0 0 10px rgba(34, 211, 238, 0.1);
+}
+
+.neon input:focus,
+.neon select:focus,
+.neon textarea:focus {
+  @apply border-cyan-400 ring-cyan-400/50;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.4),
+              inset 0 0 15px rgba(34, 211, 238, 0.1);
+}
+
+/* Neon buttons with gradient and glow */
+.neon .btn-primary {
+  @apply bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold border-0;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+}
+
+.neon .btn-primary:hover {
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.8);
+}
+
+.neon .btn-secondary {
+  @apply bg-slate-950 hover:bg-slate-900 text-cyan-400 border border-cyan-400/40;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+}
+
+.neon .btn-secondary:hover {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+}
+
+.neon .btn-danger {
+  @apply bg-pink-500 hover:bg-pink-400 text-slate-950;
+  box-shadow: 0 0 20px rgba(244, 114, 182, 0.5);
+}
+
+.neon .btn-danger:hover {
+  box-shadow: 0 0 30px rgba(244, 114, 182, 0.8);
+}
+
+/* Neon accent colors */
+.neon .text-sky-400 {
+  color: rgb(34, 211, 238);
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+.neon .text-green-500 {
+  color: rgb(34, 197, 94);
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+}
+
+.neon .text-green-400 {
+  color: rgb(74, 222, 128);
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+}
+
+.neon .text-yellow-400 {
+  color: rgb(250, 204, 21);
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+}
+
+.neon .text-yellow-300 {
+  color: rgb(253, 224, 71);
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.5);
+}
+
+.neon .text-red-400 {
+  color: rgb(248, 113, 113);
+  text-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+}
+
+/* Neon badges with glow */
+.neon [class*="bg-sky-400/10"] {
+  @apply bg-cyan-400/20 border-cyan-400/50;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+}
+
+.neon [class*="bg-green-500/10"] {
+  @apply bg-green-400/20 border-green-400/50;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+}
+
+.neon [class*="bg-yellow-400/10"] {
+  @apply bg-yellow-400/20 border-yellow-400/50;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+}
+
+.neon [class*="bg-red-500/10"],
+.neon [class*="bg-red-500/20"] {
+  @apply bg-pink-400/20 border-pink-400/50;
+  box-shadow: 0 0 10px rgba(244, 114, 182, 0.3);
+}
+
+/* Neon modals and dropdowns */
+.neon [class*="shadow-lg"],
+.neon [class*="rounded-lg"][class*="bg-slate"] {
+  @apply bg-slate-950 border-cyan-400/30;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+}
+
+/* Neon text colors */
+.neon .text-slate-400 {
+  @apply text-cyan-300/70;
+}
+
+.neon .text-slate-300 {
+  @apply text-cyan-200/80;
+}
+
+.neon .text-white {
+  @apply text-cyan-50;
+}
+
+/* Neon scrollbar with glow */
+.neon ::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+.neon ::-webkit-scrollbar-thumb {
+  @apply bg-cyan-400/40;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+.neon ::-webkit-scrollbar-thumb:hover {
+  @apply bg-cyan-400/60;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.7);
+}
+
+/* Neon link hover effects */
+.neon a:hover {
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+}
+
+/* Neon special glow for active elements */
+.neon [class*="ring-sky-400"],
+.neon [class*="ring-2"] {
+  @apply ring-cyan-400;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+}
